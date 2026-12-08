@@ -5,6 +5,7 @@ import { Sprout, ClipboardList, CheckCircle2, Info, Leaf } from "lucide-vue-next
 
 const props = defineProps({
   recommendation: { type: Object, default: null },
+  hasMonitoring: { type: Boolean, default: true },
   initialLoading: { type: Boolean, default: false }
 });
 
@@ -102,6 +103,16 @@ function doseText(item) {
         <div class="border-t border-slate-100 pt-3 text-xs text-slate-500">
           Waktu perhitungan: {{ recommendation.created_at }}
         </div>
+      </div>
+
+      <div v-else-if="!hasMonitoring" class="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-amber-200 bg-gradient-to-br from-amber-50/80 to-slate-50 px-5 py-9 text-center">
+        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-amber-700 shadow-sm ring-1 ring-amber-100">
+          <Info class="h-7 w-7" />
+        </div>
+        <h3 class="mt-4 text-base font-bold text-slate-800">Data monitoring belum tersedia</h3>
+        <p class="mt-2 max-w-sm text-sm leading-relaxed text-slate-600">
+          Sistem belum memiliki data kondisi tanah untuk dihitung. Jalankan simulasi melalui Dashboard terlebih dahulu, kemudian kembali ke halaman Rekomendasi.
+        </p>
       </div>
 
       <div v-else class="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-emerald-200 bg-gradient-to-br from-emerald-50/70 to-slate-50 px-5 py-9 text-center">
