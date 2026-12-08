@@ -4,6 +4,7 @@ import { LoaderCircle, Sprout, CalendarDays, ArrowRight, CheckCircle2 } from "lu
 defineProps({
   fases: { type: Array, default: () => [] },
   selectedFase: { type: Number, required: true },
+  hasMonitoring: { type: Boolean, default: true },
   loading: { type: Boolean, default: false },
   initialLoading: { type: Boolean, default: false }
 });
@@ -71,14 +72,17 @@ const emit = defineEmits(["generate", "update:selectedFase"]);
         <button
           type="button"
           @click="emit('generate')"
-          :disabled="loading || initialLoading || !fases.length"
+          :disabled="loading || initialLoading || !fases.length || !hasMonitoring"
           class="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white shadow-[0_8px_18px_-10px_rgba(4,120,87,.8)] transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-800 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
         >
           <LoaderCircle v-if="loading" class="h-4 w-4 animate-spin" />
           <span>{{ loading ? "Sedang Menghitung..." : "Buat Rekomendasi" }}</span>
           <ArrowRight v-if="!loading" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </button>
-        <p class="mt-3 text-center text-[10px] leading-5 text-slate-400">Perhitungan menggunakan data monitoring terakhir dan metode Fuzzy Tsukamoto.</p>
+        <p v-if="!hasMonitoring && !initialLoading" class="mt-3 text-center text-xs leading-5 text-amber-700">
+          Tombol tersedia setelah data monitoring diterima.
+        </p>
+        <p v-else class="mt-3 text-center text-[10px] leading-5 text-slate-400">Perhitungan menggunakan data monitoring terakhir dan metode Fuzzy Tsukamoto.</p>
       </div>
     </div>
   </section>
