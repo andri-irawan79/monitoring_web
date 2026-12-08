@@ -274,6 +274,20 @@ onUnmounted(() => {
             </div>
         </Transition>
 
+        <div
+            v-if="!pageLoading && !monitoring?.id && !errorMessage"
+            class="mb-5 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900 shadow-sm"
+            role="status"
+            aria-live="polite"
+        >
+            <CircleAlert class="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+            <div class="min-w-0 flex-1">
+                <p class="text-sm font-semibold">Data monitoring belum tersedia</p>
+                <p class="mt-1 text-sm leading-relaxed text-amber-800">
+                    Belum ada data kondisi tanah yang dapat digunakan untuk menghitung rekomendasi. Jalankan simulasi melalui tombol “Mulai dari website” pada Dashboard. Setelah data monitoring diterima, kembali ke halaman Rekomendasi.
+                </p>
+            </div>
+        </div>
 
         <MonitoringSummary :monitoring="monitoring" />
 
@@ -281,6 +295,7 @@ onUnmounted(() => {
             <div class="min-w-0">
                 <RecommendationForm
                     :fases="fases"
+                    :has-monitoring="Boolean(monitoring?.id)"
                     v-model:selectedFase="selectedFase"
                     :loading="loading"
                     :initial-loading="pageLoading"
@@ -291,6 +306,7 @@ onUnmounted(() => {
             <div class="relative min-w-0">
                 <RecommendationResultCard
                     :recommendation="recommendation"
+                    :has-monitoring="Boolean(monitoring?.id)"
                     :initial-loading="pageLoading"
                 />
 
